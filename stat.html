@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Stock Management System</title>
+    <link rel="stylesheet" href="stat.css">
+</head>
+<body>
+
+
+
+<h1>🧾AAA shop & Billing System</h1>
+
+<div class="box">
+    <h2>Add Stock Item</h2> 
+ <input id="itemName" placeholder="Item Name">   
+   <input id="itemPrice" type="number" placeholder="Price"> <br> 
+ <pre>           <input id="itemQty" type="number" placeholder="Quantity">     </pre>
+<pre>            <button onclick="addItem()">Add Item</button>       </pre> 
+</div>
+
+
+<div class="box">
+
+    <h2 >📦 Stock</h2>
+    <table>
+        <tr>
+            <th>Item</th>
+            <th>Price</th>
+            <th>Qty</th>
+        </tr>
+        <tbody id="stockTable"></tbody>
+    </table>
+</div>
+
+<div class="box">
+    <h2>Create Bill</h2>
+    <input id="billItem" placeholder="Item Name">
+    <input id="billQty" type="number" placeholder="Quantity">
+    <button onclick="addToBill()">Add to Bill</button>
+</div>
+
+<div class="box">
+    <h2>🧾 Current Bill</h2>
+    <table>
+        <tr>
+            <th>Item</th>
+            <th>Qty</th>
+            <th>Price</th>
+            <th>Total</th>
+        </tr>
+        <tbody id="billTable"></tbody>
+    </table>
+    <h3>Total Bill:  <span id="billTotal">0</span></h3>
+    <button onclick="confirmBill()">Confirm Sale</button>
+</div>
+
+<!-- 
+<div class="log-section">
+        <h2>Sales History</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Item(s) Sold</th>
+                    <th>Total Price</th>
+                    <th>Time</th>
+                </tr>
+            </thead>
+            <tbody id="salesTable"></tbody>
+             -->
+<div class="box">
+    <h2>📅 Today Sale History</h2>
+    <p><strong>Date:</strong> <span id="todayDate"></span></p>
+    <ul id="dailySalesList"></ul>
+</div>
+
+<script>
+    document.getElementById("todayDate").innerText =
+        new Date().toLocaleDateString();
+</script>
+
+
+<button onclick="printReport()">🖨 Print Report</button>
+</div>
+
+    <button class="btn-clear" onclick="clearAllData()">Reset All Data</button>
+</div>
+
+
+<script src="stat.js"></script>
+</body>
+</html>
